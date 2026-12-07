@@ -2,6 +2,8 @@
 
 SupaMenu lets restaurants, hotels, lodges, cafés and lounges publish a beautiful online menu, take dine-in / takeaway / delivery orders, and run service from a live dashboard. Guests browse venues, order without an account, and track their order in real time.
 
+**Live demo:** [supamenu.vercel.app](https://supamenu.vercel.app). Sign in with `demo@supamenu.rw` / `supamenu123`.
+
 ## Features
 
 **For guests**
@@ -65,7 +67,3 @@ npm run dev
 | Public | `GET /api/public/restaurants`, `GET /api/public/restaurants/:slug`, `POST /api/public/restaurants/:slug/orders`, `GET /api/public/orders/:code`, `GET /api/public/featured` |
 
 Owner endpoints need `Authorization: Bearer <token>`. Order prices are always taken from the database, never from the client.
-
-## License
-
-MIT
