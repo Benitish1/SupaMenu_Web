@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { FiBookOpen, FiExternalLink, FiGrid, FiHome, FiLogOut, FiMenu, FiSettings, FiShoppingBag, FiUser, FiUsers, FiX } from "react-icons/fi";
 import clsx from "clsx";
 import { Avatar, Logo, Toggle } from "../../components/ui";
+import { SignOutDialog } from "../../components/SignOutDialog";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { api, errorMessage } from "../../lib/api";
@@ -31,12 +32,12 @@ export interface DashboardOutlet {
 }
 
 export default function DashboardLayout() {
-  const { user, restaurant, setRestaurant, logout } = useAuth();
+  const { user, restaurant, setRestaurant } = useAuth();
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const notify = useToast();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
   const lastPending = useRef<number | null>(null);
 
   const refreshCounts = useCallback(() => {
@@ -115,8 +116,8 @@ export default function DashboardLayout() {
       <div className="border-t border-ivory-50/5 p-3">
         <button
           onClick={() => {
-            logout();
-            navigate("/");
+            setOpen(false);
+            setConfirmSignOut(true);
           }}
           className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-ivory-50/50 hover:bg-ivory-50/5 hover:text-ivory-50"
         >
@@ -164,6 +165,7 @@ export default function DashboardLayout() {
           <Outlet context={{ refreshCounts } satisfies DashboardOutlet} />
         </main>
       </div>
+      <SignOutDialog open={confirmSignOut} onClose={() => setConfirmSignOut(false)} />
     </div>
   );
 }

@@ -1,16 +1,16 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
 import { FiLogOut } from "react-icons/fi";
 import { Field, FormError, ImageInput, Spinner } from "../../components/ui";
+import { SignOutDialog } from "../../components/SignOutDialog";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { api, errorMessage } from "../../lib/api";
 import type { User } from "../../lib/types";
 
 export default function Account() {
-  const { user, setUser, logout } = useAuth();
+  const { user, setUser } = useAuth();
   const notify = useToast();
-  const navigate = useNavigate();
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [profile, setProfile] = useState({ fname: user!.fname, lname: user!.lname, phone: user!.phone, avatar: user!.avatar });
   const [pw, setPw] = useState({ currentPassword: "", newPassword: "", confirm: "" });
   const [errors, setErrors] = useState({ profile: "", pw: "" });
@@ -113,14 +113,12 @@ export default function Account() {
         </div>
         <button
           className="btn-outline"
-          onClick={() => {
-            logout();
-            navigate("/");
-          }}
+          onClick={() => setConfirmSignOut(true)}
         >
           <FiLogOut /> Sign out
         </button>
       </div>
+      <SignOutDialog open={confirmSignOut} onClose={() => setConfirmSignOut(false)} />
     </div>
   );
 }

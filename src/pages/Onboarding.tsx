@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { FiArrowLeft, FiArrowRight, FiCheck } from "react-icons/fi";
 import clsx from "clsx";
 import { FormError, Logo, Spinner } from "../components/ui";
+import { SignOutDialog } from "../components/SignOutDialog";
 import { DetailsSection, StorySection, TypeHoursSection } from "../components/dashboard/RestaurantFields";
 import { emptyRestaurant, type RestaurantForm } from "../lib/restaurantForm";
 import { useAuth } from "../context/AuthContext";
@@ -17,13 +18,14 @@ const STEPS = [
 ];
 
 export default function Onboarding() {
-  const { user, restaurant, setRestaurant, logout } = useAuth();
+  const { user, restaurant, setRestaurant } = useAuth();
   const navigate = useNavigate();
   const notify = useToast();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<RestaurantForm>(() => ({ ...emptyRestaurant(), email: user?.email || "", phone: user?.phone ? `+250 ${user.phone}` : "" }));
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
 
   if (restaurant) return <Navigate to="/dashboard" replace />;
 
@@ -51,11 +53,12 @@ export default function Onboarding() {
       <header className="border-b border-ink-900/5 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
           <Logo />
-          <button onClick={logout} className="text-sm text-ink-500 hover:text-ink-900">
+          <button onClick={() => setConfirmSignOut(true)} className="text-sm text-ink-500 hover:text-ink-900">
             Sign out
           </button>
         </div>
       </header>
+      <SignOutDialog open={confirmSignOut} onClose={() => setConfirmSignOut(false)} />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[300px_1fr]">
         <aside>
           <p className="eyebrow">Welcome, {user?.fname}</p>
