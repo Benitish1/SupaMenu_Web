@@ -1,0 +1,4 @@
+server/node_modules
+server/.mongo-data
+server/.env
+client
