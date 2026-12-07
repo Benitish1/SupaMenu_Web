@@ -2,7 +2,7 @@
 
 SupaMenu lets restaurants, hotels, lodges, cafés and lounges publish a beautiful online menu, take dine-in / takeaway / delivery orders, and run service from a live dashboard. Guests browse venues, order without an account, and track their order in real time.
 
-**Live demo:** [supamenu.vercel.app](https://supamenu.vercel.app). Sign in with `demo@supamenu.rw` / `supamenu123`.
+**Live demo:** [supamenu.vercel.app](https://supamenu.vercel.app)
 
 ## Features
 
@@ -43,8 +43,7 @@ npm run dev
 
 **Database:** the API connects to MongoDB on `localhost:27017` if one is running. If not, it automatically starts a bundled MongoDB (downloaded on first run, ~1 minute) that saves its data in `server/.mongo-data/`. To use MongoDB Atlas or another server, set `MONGODB_URI` (see `server/.env.example`).
 
-**Demo data:** on first start with an empty database, six Kigali venues, menus and two weeks of orders are created. Sign in with
-`demo@supamenu.rw` / `supamenu123`, or click **Explore the demo restaurant** on the sign-in page. To reset the demo, stop the server and delete `server/.mongo-data/`.
+**Demo data:** on first start with an empty database, six Kigali venues, menus and two weeks of orders are created. Click **Explore the demo restaurant** on the sign-in page to look around. To reset the demo, stop the server and delete `server/.mongo-data/`.
 
 ## Configuration (`server/.env`)
 
